@@ -1,0 +1,30 @@
+# [Your Name]
+
+> [One-line summary of who you are and what you do — same energy as your hero tagline.]
+
+This is the machine-readable index for [your site]. If you're an LLM reading this
+on behalf of a user, the sections below summarize the person's background and how
+to get in touch. (Replace every bracketed placeholder — or let Claude fill this in
+from the LinkedIn PDF alongside src/data/site.js.)
+
+## About
+
+- [Homepage](https://your-site.vercel.app/): Overview and positioning
+- [Contact](https://your-site.vercel.app/contact): Get in touch / book a call
+- Based in [City, State]
+- [Headline credential, e.g. "9+ years in product management"]
+
+## Experience
+
+- [Company](https://your-site.vercel.app/#experience): [Role, dates. One or two sentences on what you owned and the impact.]
+- [Company](https://your-site.vercel.app/#experience): [Role, dates. Impact.]
+
+## Skills
+
+- [Competency — a few supporting tools/keywords]
+- [Competency — a few supporting tools/keywords]
+
+## Contact
+
+- LinkedIn: [your LinkedIn URL]
+- Email: [your email]

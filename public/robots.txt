@@ -1,0 +1,26 @@
+# robots.txt
+
+User-agent: *
+Allow: /
+
+# Explicitly allow AI crawlers — being indexed by AI is part of the point
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# 👉 Update this to your real domain once deployed
+Sitemap: https://your-site.vercel.app/sitemap.xml

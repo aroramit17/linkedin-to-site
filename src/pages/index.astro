@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import App from '../components/Sections.jsx';
+import SITE_DATA from '../data/site.js';
+import '../styles/home.css';
+
+const d = SITE_DATA;
+const domain = (d.domain || '').replace(/\/$/, '');
+const ogImage = domain ? `${domain}/headshot.svg` : undefined;
+
+// sameAs: only the social links that are actually filled in.
+const sameAs = [d.social?.linkedin, d.social?.youtube, d.social?.github, d.social?.medium].filter(Boolean);
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": d.name,
+  "url": domain || undefined,
+  "image": ogImage,
+  "description": d.sub || d.tagline,
+  ...(d.location ? {
+    "address": { "@type": "PostalAddress", "addressLocality": d.location }
+  } : {}),
+  ...(sameAs.length ? { "sameAs": sameAs } : {}),
+});
+---
+<BaseLayout
+  title={`${d.name} — ${d.tagline}`}
+  description={d.sub || d.tagline}
+  canonical={domain ? `${domain}/` : '/'}
+  ogImage={ogImage}
+  ctaLabel={d.contact?.ctaLabel}
+  jsonLd={jsonLd}
+>
+  <App client:load />
+</BaseLayout>

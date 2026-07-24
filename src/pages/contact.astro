@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SITE_DATA from '../data/site.js';
+import '../styles/contact.css';
+
+const d = SITE_DATA;
+const c = d.contact || {};
+const s = d.social || {};
+const domain = (d.domain || '').replace(/\/$/, '');
+const calLink = c.calLink || '';
+
+const socials = [
+  { label: 'LinkedIn', href: s.linkedin },
+  { label: 'YouTube', href: s.youtube },
+  { label: 'GitHub', href: s.github },
+  { label: 'Medium', href: s.medium },
+].filter((l) => l.href);
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "name": `Contact ${d.name}`,
+      "url": domain ? `${domain}/contact` : undefined,
+      "description": c.sub || `Get in touch with ${d.name}.`,
+    },
+    {
+      "@type": "Person",
+      "name": d.name,
+      "url": domain || undefined,
+      ...(s.email ? { "email": `mailto:${s.email}` } : {}),
+    },
+  ],
+});
+---
+<BaseLayout
+  title={`Contact ${d.name} | ${d.name}`}
+  description={c.sub || `Get in touch with ${d.name}.`}
+  canonical={domain ? `${domain}/contact` : '/contact'}
+  jsonLd={jsonLd}
+  showFloatingCta={false}
+>
+  <div class="grain"></div>
+
+  <nav>
+    <a href="/" class="nav-brand">{d.brand || d.name}</a>
+    <a href="/" class="nav-back">&larr; Back</a>
+  </nav>
+
+  <main>
+    <div class="interview-badge fade-up">Open to conversations</div>
+
+    <h1 class="fade-up">{c.heading || `Talk to ${d.name}`}</h1>
+
+    <p class="interview-lede fade-up">
+      {c.bookingLede || "If you'd like to talk, pick a time or drop me an email below."}
+    </p>
+
+    {calLink && (
+      <div class="cal-embed-wrap fade-up">
+        <div id="my-cal-inline"></div>
+      </div>
+    )}
+
+    {!calLink && s.email && (
+      <div class="contact-cta-wrap fade-up">
+        <a href={`mailto:${s.email}`} class="contact-cta-btn">Email {d.name.split(' ')[0]} &rarr;</a>
+      </div>
+    )}
+
+    {c.bookingBlurb && (
+      <div class="interview-body fade-up">
+        <h2 class="interview-h2">Who you&rsquo;d be talking to</h2>
+        <p>{c.bookingBlurb}</p>
+      </div>
+    )}
+
+    {(socials.length > 0 || s.email) && (
+      <div class="social-links fade-up">
+        {socials.map((l) => (
+          <a href={l.href} target="_blank" rel="noopener" class="social-link">{l.label}</a>
+        ))}
+        {s.email && (
+          <a href={`mailto:${s.email}`} class="social-link" aria-label={`Email ${d.name}`}>Email Me</a>
+        )}
+      </div>
+    )}
+  </main>
+
+  <footer>
+    &copy; {new Date().getFullYear()} {d.name} &middot; <a href="/">{d.brand || 'Home'}</a>
+  </footer>
+
+  {calLink && (
+    <script is:inline define:vars={{ calLink }}>
+      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", "intro", { origin: "https://app.cal.com" });
+      Cal.ns["intro"]("inline", {
+        elementOrSelector: "#my-cal-inline",
+        config: { "layout": "month_view", "useSlotsViewOnSmallScreen": "true" },
+        calLink: calLink,
+      });
+      Cal.ns["intro"]("ui", { "hideEventTypeDetails": false, "layout": "month_view" });
+    </script>
+  )}
+</BaseLayout>

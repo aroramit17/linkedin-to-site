@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+.vercel/
+
+# env
+.env
+.env.production
+
+# os / editor
+.DS_Store
+*.log
+
+# your LinkedIn export — keep it off GitHub
+Profile.pdf
+*.pdf

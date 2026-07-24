@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520" role="img" aria-label="Placeholder headshot">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#2a1a15"/>
+      <stop offset="55%" stop-color="#161210"/>
+      <stop offset="100%" stop-color="#0b0a09"/>
+    </radialGradient>
+    <linearGradient id="fig" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4725c"/>
+      <stop offset="100%" stop-color="#c9965c"/>
+    </linearGradient>
+  </defs>
+  <rect width="520" height="520" rx="24" fill="url(#bg)"/>
+  <circle cx="260" cy="205" r="82" fill="url(#fig)" opacity="0.9"/>
+  <path d="M120 430c0-77 63-140 140-140s140 63 140 140" fill="url(#fig)" opacity="0.9"/>
+  <text x="260" y="486" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#e8e0d4" opacity="0.5">Replace with your headshot</text>
+</svg>
