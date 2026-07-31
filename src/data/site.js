@@ -33,10 +33,6 @@ const SITE_DATA = {
     "0-to-1 & scale",
   ],
 
-  // Optional background video for the hero (mp4 URL). Leave "" for a clean
-  // gradient background — recommended unless you have a video you own.
-  heroVideo: "",
-
   aboutHeading: "9+ years building products people rely on",
   about: [
     "I'm a product manager who likes the messy middle: the part where a vague problem, a pile of user research, and a roadmap that's already on fire have to become one clear thing to build next.",
@@ -86,8 +82,8 @@ const SITE_DATA = {
     },
   ],
 
-  // Your work history, newest first. Each card expands to show grouped detail.
-  // `color` is the accent used for that card (any hex).
+  // Your work history, newest first. The first three roles are also summarized
+  // in the Selected Impact section near the top of the page.
   experience: [
     {
       company: "Northwind Software",
@@ -111,7 +107,6 @@ const SITE_DATA = {
           ],
         },
       ],
-      color: "#5b9cf5",
     },
     {
       company: "Brightloop",
@@ -127,7 +122,6 @@ const SITE_DATA = {
           ],
         },
       ],
-      color: "#9b87f5",
     },
     {
       company: "Fieldbase",
@@ -143,7 +137,6 @@ const SITE_DATA = {
           ],
         },
       ],
-      color: "#5bdb82",
     },
   ],
 
