@@ -9,8 +9,8 @@ No coding required. You edit **one file** (or let Claude edit it for you).
 - ⚡️ Built with [Astro](https://astro.build) — pre-rendered static HTML, so Google
   and AI crawlers read your content (no JavaScript required to see it). Social share
   cards work once you add a real photo (see [Customizing](#customizing)).
-- 🎨 A polished dark, cinematic one-pager: hero, about + stats, experience,
-  skills, certifications, projects, and a contact page.
+- 🎨 A recruiter-first editorial one-pager with a sticky profile rail, proof-led
+  storytelling, experience, skills, certifications, projects, and a contact page.
 - 🤖 Designed to be filled in by Claude from your LinkedIn PDF.
 - 🆓 Deploys free on Vercel, on a `*.vercel.app` domain or your own.
 
@@ -96,6 +96,11 @@ disappears). To swap the placeholder photo, add `public/headshot.jpg` and point 
 your **social share card** image — social platforms reject the placeholder SVG, so
 previews stay image-less until you add a real photo (a wide 1200×630 PNG/JPG looks
 best; a square one works).
+
+The visual system mirrors the latest [amit.so](https://amit.so) direction: warm
+paper, navy editorial surfaces, cobalt actions, coral highlights, Inter body copy,
+and Newsreader display type. The layout is responsive and turns the sticky rail
+into a full-width introduction on smaller screens.
 
 To add a booking scheduler on the contact page, set `contact.calLink` to your
 [Cal.com](https://cal.com) link (e.g. `"yourname/intro-call"`). Leave it empty for

@@ -33,13 +33,12 @@ replace all of it. The file is commented, but here is the schema:
 | `location` | "City, State" (from the PDF) |
 | `tagline` | One punchy line — adapt their LinkedIn headline. Keep it human, not a keyword salad. |
 | `sub` | One supporting sentence (also used as the page meta description) |
-| `heroBadges` | Up to 3 short credibility chips (e.g. "9+ yrs in X", a top credential) |
-| `heroVideo` | Leave `""` unless they give you an mp4 URL they own |
+| `heroBadges` | Up to 3 short credibility signals used in the profile rail and recruiter brief (e.g. "9+ yrs in X", a top credential) |
 | `aboutHeading` | A short headline for the About section |
 | `about` | 2–3 short paragraphs adapted from their LinkedIn summary, in their voice |
-| `stats` | 3–4 `{number, label}` tiles — only real, defensible numbers from the PDF |
+| `stats` | 3–4 `{number, label}` proof points shown in the profile rail and recruiter brief — only real, defensible numbers from the PDF |
 | `skills` | 3–6 `{title, desc, tags}` cards grouped from their skills/experience |
-| `experience` | Their roles, **newest first**. Each: `{company, dates, role, summary, categories:[{name, items:[...]}], color}`. Turn each role's LinkedIn bullets into 1–3 named `categories`. `color` is any hex accent — vary them per role. |
+| `experience` | Their roles, **newest first**. Each: `{company, dates, role, summary, categories:[{name, items:[...]}]}`. Turn each role's LinkedIn bullets into 1–3 named `categories`. |
 | `certifications` | Array of strings. Leave `[]` to hide the section if they have none. |
 | `certHeading` | Optional heading for that section |
 | `projects` | Side projects / writing / talks as `{title, type, desc, link}`. Leave `[]` to hide. |
